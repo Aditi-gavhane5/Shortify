@@ -28,7 +28,7 @@ EXPIRATIONS = {
 app = Flask(__name__)
 
 HOST = (os.environ.get("HOST") or "0.0.0.0").strip()
-PORT = 5000
+PORT = int(os.environ.get("PORT") or 5000)
 
 
 def detect_lan_ipv4():
@@ -53,7 +53,9 @@ def detect_lan_ipv4():
     return None
 
 
-BASE_URL = (os.environ.get("BASE_URL") or "").strip().rstrip("/")
+BASE_URL = (
+    os.environ.get("BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL") or ""
+).strip().rstrip("/")
 if not BASE_URL:
     if HOST.lower() in ("localhost", "127.0.0.1"):
         BASE_URL = f"http://{HOST}:{PORT}"
@@ -62,7 +64,7 @@ if not BASE_URL:
         if lan_ipv4:
             BASE_URL = f"http://{lan_ipv4}:{PORT}"
 
-if os.environ.get("BASE_URL"):
+if BASE_URL:
     parsed_base = urlparse(BASE_URL)
     if parsed_base.scheme not in ("http", "https") or not parsed_base.netloc:
         raise RuntimeError("BASE_URL must be a complete http:// or https:// URL.")
