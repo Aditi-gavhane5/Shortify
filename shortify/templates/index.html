@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f4">
+  <title>Shortify — Long links. Short stories.</title>
+  <meta name="description" content="Make a long URL short, add an optional password or expiration, and share its QR code in seconds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Shortify home">
+        <img src="{{ url_for('static', filename='images/shortify-logo.webp') }}" alt="Shortify" width="150" height="38">
+      </a>
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#generate">Generate URL</a>
+        <div class="features-nav">
+          <button class="nav-link features-toggle" id="features-toggle" type="button" aria-expanded="false" aria-controls="features-menu">
+            Features <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="features-menu" id="features-menu">
+            <a href="#features"><span class="menu-icon">↗</span><span><b>Short links</b><small>Easy to make, easy to share</small></span></a>
+            <a href="#features"><span class="menu-icon">⌑</span><span><b>QR codes</b><small>Download a crisp PNG</small></span></a>
+            <a href="#features"><span class="menu-icon">⌁</span><span><b>Link controls</b><small>Password and expiration</small></span></a>
+          </div>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+          <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section-wrap" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LINKS, LIGHTER</div>
+          <p class="welcome">Welcome to Shortify</p>
+          <h1><span class="hero-word">URL</span><span class="hero-period">.</span></h1>
+          <p class="tagline">Long links. <span>Short stories.</span></p>
+          <p class="hero-description">Make every link easier to remember, share, and scan. No account needed.</p>
+          <a class="button button-primary hero-cta" href="#generate">Make a short link <span aria-hidden="true">↗</span></a>
+          <div class="hero-trust"><span class="trust-check">✓</span> Free to use <i></i> Private by design <i></i> Ready in seconds</div>
+        </div>
+        <div class="hero-visual" aria-label="Animation showing a long URL becoming a short link">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="visual-card">
+            <div class="visual-card-top"><span class="window-dots"><i></i><i></i><i></i></span><span class="visual-label">LINK PREVIEW</span><span class="visual-lock" aria-hidden="true">⌑</span></div>
+            <div class="visual-url-label">YOUR LONG LINK</div>
+            <div class="typing-line"><span id="typing-url"></span><span class="typing-caret"></span></div>
+            <div class="transform-row"><span></span><b>↘</b><span></span></div>
+            <div class="visual-url-label">SHORTIFY LINK</div>
+            <div class="short-url-demo"><span class="demo-sparkle">✳</span><span id="short-url-demo">shortify.link/aB3x9Qz</span><span class="demo-copy">▢</span></div>
+            <div class="visual-card-bottom"><span><i class="status-dot"></i> Link ready to share</span><span>↗</span></div>
+          </div>
+          <div class="floating-qr" aria-hidden="true"><div class="qr-mini-grid"></div><span>SCAN ME</span></div>
+          <div class="floating-pill"><span>✦</span> Made for sharing</div>
+          <div class="hero-plant plant-a" aria-hidden="true">✳</div><div class="hero-plant plant-b" aria-hidden="true">✳</div>
+        </div>
+        <a class="scroll-hint" href="#generate"><span></span> Scroll to create</a>
+      </section>
+
+      <section class="generator-section section-wrap" id="generate">
+        <div class="section-heading">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT LINK STARTS HERE</div>
+          <h2>Make it <span>short.</span></h2>
+          <p>Paste your long link. We’ll take it from there.</p>
+        </div>
+        <div class="generator-panel">
+          <form id="shorten-form" novalidate>
+            <label class="field-label" for="url-input">LONG URL</label>
+            <div class="url-input-wrap"><span class="input-link-icon" aria-hidden="true">↗</span><input id="url-input" name="url" type="url" placeholder="Paste your long URL here..." autocomplete="url" required></div>
+            <div class="form-error" id="form-error" role="alert" aria-live="polite"></div>
+
+            <div class="generator-controls">
+              <div class="password-control">
+                <label class="field-label" for="password-input">PASSWORD PROTECTION <span class="optional">OPTIONAL</span></label>
+                <div class="option-input"><span class="password-lock" aria-hidden="true">⌑</span><input id="password-input" name="password" type="password" placeholder="Add a password" autocomplete="new-password" maxlength="128"><button class="password-visibility" type="button" aria-label="Show password" id="password-visibility"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button></div>
+              </div>
+              <fieldset class="expiry-control">
+                <legend class="field-label">LINK EXPIRATION</legend>
+                <div class="expiry-pills" id="expiry-pills">
+                  <label class="expiry-pill"><input type="radio" name="expires" value="forever" checked><span>Never</span></label>
+                  <label class="expiry-pill"><input type="radio" name="expires" value="5m"><span>5 Min</span></label>
+                  <label class="expiry-pill"><input type="radio" name="expires" value="10m"><span>10 Min</span></label>
+                  <label class="expiry-pill"><input type="radio" name="expires" value="30m"><span>30 Min</span></label>
+                  <label class="expiry-pill"><input type="radio" name="expires" value="1h"><span>1 Hour</span></label>
+                  <label class="expiry-pill"><input type="radio" name="expires" value="24h"><span>1 Day</span></label>
+                  <label class="expiry-pill"><input type="radio" name="expires" value="custom"><span>Custom</span></label>
+                </div>
+              </fieldset>
+              <div class="custom-expiry-field" id="custom-expiry-field" hidden>
+                <div><label class="field-label" for="custom-expiry-date">DATE</label><input id="custom-expiry-date" type="date"></div>
+                <div><label class="field-label" for="custom-expiry-time">TIME</label><input id="custom-expiry-time" type="time" step="60"></div>
+              </div>
+              <label class="qr-option" for="generate-qr"><input id="generate-qr" type="checkbox" checked><span class="qr-checkbox" aria-hidden="true">✓</span><span>Generate QR Code</span></label>
+            </div>
+
+            <button class="button button-primary shorten-button" type="submit" id="shorten-button"><span class="button-text">Shorten URL</span><span class="button-arrow" aria-hidden="true">↗</span><span class="button-spinner" aria-hidden="true"></span></button>
+            <p class="form-footnote"><span>⌑</span> Your link data stays on this device’s Shortify service.</p>
+          </form>
+
+          <section class="result-card" id="result-card" aria-live="polite" hidden>
+            <div class="success-confetti" id="success-confetti" aria-hidden="true"></div>
+            <div class="result-heading"><span class="success-check">✓</span><div><p class="result-kicker">ALL WRAPPED UP</p><h3>Your link is ready to fly!</h3></div></div>
+            <div class="result-layout">
+              <div class="result-main">
+                <p class="field-label">YOUR SHORT LINK</p>
+                <div class="result-url-row"><a id="result-url" class="result-url" href="#" target="_blank" rel="noopener"></a><button id="copy-button" class="copy-button" type="button"><span aria-hidden="true">▢</span> Copy</button></div>
+                <div class="result-meta" id="result-meta"></div>
+                <div class="share-actions"><span>Share your link</span><button class="share-button" id="native-share" type="button"><span>↥</span> Share</button><a class="share-button" id="whatsapp-share" target="_blank" rel="noopener"><span class="whatsapp-mark">◉</span> WhatsApp</a><a class="share-button" id="telegram-share" target="_blank" rel="noopener"><span class="telegram-mark">➤</span> Telegram</a></div>
+              </div>
+              <div class="qr-result" id="qr-result"><div class="qr-frame"><img id="qr-preview" alt="QR code for your short link"><span class="qr-corner top-left"></span><span class="qr-corner top-right"></span><span class="qr-corner bottom-left"></span></div><p>Point. Scan. Go.</p><a id="qr-download" class="qr-download" download><span aria-hidden="true">↓</span> Download PNG</a></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+      <section class="features-section section-wrap" id="features">
+        <div class="features-intro"><div class="eyebrow"><span class="eyebrow-dot"></span> MADE FOR SIMPLE, SECURE SHARING</div><h2>Why choose <span>Shortify?</span></h2><p>Everything you need to create, protect and share shorter links.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon green-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.5-2.8 7.8-7 10-4.2-2.2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Password Protected</h3><p>Keep your links secure with optional password protection.</p></article>
+          <article class="feature-card"><div class="feature-icon mint-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 4c0 4 4 5 4 8s-4 4-4 8m8-16c0 4-4 5-4 8s4 4 4 8"/></svg></div><h3>Precise Expiration</h3><p>Control your link's lifetime with preset durations or a custom date and time.</p></article>
+          <article class="feature-card"><div class="feature-icon sage-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM19 14h2v7h-7v-2"/></svg></div><h3>QR Codes</h3><p>Generate downloadable QR codes for convenient mobile sharing.</p></article>
+          <article class="feature-card"><div class="feature-icon olive-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></div><h3>Easy Sharing</h3><p>Share your shortened links across messaging and social platforms.</p></article>
+        </div>
+      </section>
+
+      <section class="closing-banner section-wrap"><div><span class="banner-sparkle">✳</span><h2>Ready when you are.</h2><p>Your next great link is one paste away.</p></div><a href="#generate" class="button button-light">Let’s make one <span aria-hidden="true">↗</span></a><span class="banner-leaf leaf-one">✳</span><span class="banner-leaf leaf-two">✳</span></section>
+    </main>
+    <footer class="site-footer section-wrap"><a class="brand footer-brand" href="#home"><img src="{{ url_for('static', filename='images/shortify-logo.webp') }}" alt="Shortify" width="130" height="32"></a><p>Long links. Short stories.</p><span>Made with care <b>✳</b></span></footer>
+  </div>
+</body>
+</html>

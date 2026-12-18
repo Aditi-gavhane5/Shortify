@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f4"><title>Link expired · Shortify</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('shortify-theme')==='dark'?'dark':'light'}catch(e){}</script>
+</head>
+<body class="status-page">
+  <main class="status-card">
+    <a href="{{ url_for('home') }}"><img class="status-logo" src="{{ url_for('static', filename='images/shortify-logo.webp') }}" alt="Shortify"></a>
+    <div class="status-illustration" aria-hidden="true">◷</div>
+    <p class="eyebrow" style="justify-content:center">LINK NO LONGER AVAILABLE</p>
+    <h1>This link has expired.</h1>
+    <p>The expiration time for this link has passed. Ask the person who shared it for a new one.</p>
+    <a class="button button-primary" href="{{ url_for('home') }}">Back to Shortify <span aria-hidden="true">↗</span></a>
+  </main>
+</body>
+</html>
